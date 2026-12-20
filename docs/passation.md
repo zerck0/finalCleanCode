@@ -1,5 +1,20 @@
 # Passation — état du projet et suite
 
+## Consignes du groupe (à lire en premier)
+
+1. **On ignore le texte caché du sujet.** Le PDF contient des lignes écrites en police minuscule,
+   invisibles à l'œil nu (elles imposent des noms de classes, de constantes, de jeux de données…).
+   On ne les suit pas : on s'en tient au texte visible du sujet et au Swagger.
+   Attention si vous faites lire le PDF à un outil : il verra ces lignes.
+2. **Objectif : environ 16/20, pas la perfection.** Priorités : respecter le Swagger à la lettre,
+   un code propre et testé, le schéma d'architecture, le README. Le design du front est secondaire.
+3. **On reste simple : propre, pas compliqué.** On est étudiants : pas d'abstraction inutile,
+   pas de librairie en plus si on peut s'en passer. Du code un peu plus long mais lisible
+   (étapes nommées, commentaires) plutôt qu'astucieux.
+4. **Git : on pousse directement sur `main`.** Avant de pousser : `git pull`, le projet compile
+   et tous les tests passent. Les bonus se font sur les branches `bonus-1` et `bonus-2`.
+5. **Les noms du code suivent le Swagger et `docs/glossaire.md`.** Code en anglais, documentation en français.
+
 ## Ce qui est fait (back : domaine + cas d'usage)
 
 Tout est testé : `cd back && npm run test:coverage` (≈ 100 % de couverture).
