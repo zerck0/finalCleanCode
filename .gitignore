@@ -1,0 +1,9 @@
+node_modules/
+dist/
+coverage/
+.env
+.DS_Store
+# Fichiers originaux du sujet (le Swagger est copié dans docs/)
+Sujet.pdf
+/Swagger.yaml
+*.timestamp-*.mjs
