@@ -15,6 +15,17 @@
    et tous les tests passent. Les bonus se font sur les branches `bonus-1` et `bonus-2`.
 5. **Les noms du code suivent le Swagger et `docs/glossaire.md`.** Code en anglais, documentation en français.
 
+## Qui fait quoi
+
+| Personne | Partie | État |
+|---|---|---|
+| Tom | Back : domaine + cas d'usage (+ repositories en mémoire, horloge) | Fait |
+| Camarade 1 | Back : adaptateur HTTP (routes, JSON du Swagger, données de départ, tests des routes) | À faire |
+| Camarade 2 | Front complet (+ tests) | À faire |
+| À répartir | Schéma d'architecture, sections du README, bonus 1, bonus 2 | À faire |
+
+Le détail de chaque partie est plus bas, dans « La suite ».
+
 ## Ce qui est fait (back : domaine + cas d'usage)
 
 Tout est testé : `cd back && npm run test:coverage` (≈ 100 % de couverture).
