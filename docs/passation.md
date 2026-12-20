@@ -20,8 +20,8 @@
 | Personne | Partie | État |
 |---|---|---|
 | Tom | Back : domaine + cas d'usage (+ repositories en mémoire, horloge) | Fait |
-| Camarade 1 | Back : adaptateur HTTP (routes, JSON du Swagger, données de départ, tests des routes) | À faire |
-| Camarade 2 | Front complet (+ tests) | À faire |
+| Ivan | Back : adaptateur HTTP (routes, JSON du Swagger, données de départ, tests des routes) | À faire |
+| Clara | Front complet (+ tests) | À faire |
 | À répartir | Schéma d'architecture, sections du README, bonus 1, bonus 2 | À faire |
 
 Le détail de chaque partie est plus bas, dans « La suite ».
@@ -74,7 +74,7 @@ Corps de la réponse d'erreur : `{ "message": error.message }`.
 
 ## La suite
 
-### Camarade 1 — adaptateur HTTP du back (`back/src/infrastructure/http/`)
+### Ivan — adaptateur HTTP du back (`back/src/infrastructure/http/`)
 
 1. Brancher les 6 routes dans `createApp`, en injectant les cas d'usage (pas de logique métier dans les routes).
 2. Convertir les objets du domaine en JSON du Swagger. Pour une fiche :
@@ -86,7 +86,7 @@ Corps de la réponse d'erreur : `{ "message": error.message }`.
 6. Ajouter un jeu de fiches de départ dans le repository en mémoire.
 7. Tester chaque route avec supertest, en vérifiant les codes et le format du Swagger.
 
-### Camarade 2 — front (`front/`)
+### Clara — front (`front/`)
 
 Il ne dépend que du Swagger : peut commencer tout de suite.
 L'URL du back se règle avec `VITE_API_URL` (voir `front/.env.example`).
