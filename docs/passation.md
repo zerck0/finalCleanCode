@@ -20,8 +20,8 @@
 | Personne | Partie | État |
 |---|---|---|
 | Tom | Back : domaine + cas d'usage (+ repositories en mémoire, horloge) | Fait |
-| Ivan | Back : adaptateur HTTP (routes, JSON du Swagger, données de départ, tests des routes) | À faire |
-| Clara | Front complet (+ tests) | À faire |
+| Ivan | Back : adaptateur HTTP (routes, JSON du Swagger, données de départ, tests des routes) | Fait |
+| Clara | Front complet (+ tests) | Fait |
 | À répartir | Schéma d'architecture, sections du README, bonus 1, bonus 2 | À faire |
 
 Le détail de chaque partie est plus bas, dans « La suite ».
