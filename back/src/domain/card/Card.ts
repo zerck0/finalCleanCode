@@ -1,5 +1,7 @@
 import type { Metric } from '../metric/Metric.js';
 import { DomainError } from '../shared/DomainError.js';
+import type { IsoDate } from '../shared/IsoDate.js';
+import type { UserId } from '../user/UserId.js';
 import { evaluateMeasure, type Evaluation } from './Evaluation.js';
 import { Level } from './Level.js';
 import type { MeasuredValue } from './MeasuredValue.js';
@@ -20,6 +22,7 @@ export class StabilizedCardReviewError extends DomainError {
 /** Données nécessaires pour créer une nouvelle fiche. */
 export interface NewCardData {
   id: string;
+  ownerId: UserId;
   module: string;
   metric: Metric;
   threshold: Threshold;
@@ -29,7 +32,7 @@ export interface NewCardData {
 /** État complet d'une fiche, utilisé pour la recharger depuis un repository. */
 export interface CardState extends Required<NewCardData> {
   level: Level;
-  lastReviewDate: string | null;
+  lastReviewDate: IsoDate | null;
 }
 
 /** Ce que la revue d'une fiche a produit. */
@@ -57,6 +60,7 @@ export class Card {
 
     return new Card({
       id: data.id,
+      ownerId: data.ownerId,
       module,
       metric: data.metric,
       threshold: data.threshold,
@@ -73,6 +77,10 @@ export class Card {
 
   get id(): string {
     return this.state.id;
+  }
+
+  get ownerId(): UserId {
+    return this.state.ownerId;
   }
 
   get module(): string {
@@ -95,7 +103,7 @@ export class Card {
     return this.state.level;
   }
 
-  get lastReviewDate(): string | null {
+  get lastReviewDate(): IsoDate | null {
     return this.state.lastReviewDate;
   }
 
@@ -112,7 +120,7 @@ export class Card {
    * Enregistre une revue et met à jour le niveau.
    * Avec une dérogation (waived), la fiche est traitée comme conforme quelle que soit la mesure.
    */
-  review(measuredValue: MeasuredValue, reviewDate: string, waived = false): ReviewOutcome {
+  review(measuredValue: MeasuredValue, reviewDate: IsoDate, waived = false): ReviewOutcome {
     if (this.state.level.isStabilized()) {
       throw new StabilizedCardReviewError(this.state.id);
     }

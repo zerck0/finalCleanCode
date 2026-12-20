@@ -11,6 +11,7 @@ const REVIEW_DATE = '2026-12-21';
 function complexityCardAtLevel(levelCode: string): Card {
   return Card.restore({
     id: 'card-1',
+    ownerId: 'user-1',
     module: 'src/order/OrderService.ts',
     metric: findMetricByCode('CYCLOMATIC_COMPLEXITY'),
     threshold: Threshold.of(10),
@@ -25,6 +26,7 @@ describe('Card', () => {
     it('place la nouvelle fiche au niveau 1, sans date de revue', () => {
       const card = Card.create({
         id: 'card-1',
+        ownerId: 'user-1',
         module: 'src/order/OrderService.ts',
         metric: findMetricByCode('TEST_COVERAGE'),
         threshold: Threshold.of(80),
@@ -39,6 +41,7 @@ describe('Card', () => {
       const createCardWithBlankModule = () =>
         Card.create({
           id: 'card-1',
+          ownerId: 'user-1',
           module: '   ',
           metric: findMetricByCode('TEST_COVERAGE'),
           threshold: Threshold.of(80),
@@ -50,6 +53,7 @@ describe('Card', () => {
     it('nettoie les tags : espaces, tags vides et doublons', () => {
       const card = Card.create({
         id: 'card-1',
+        ownerId: 'user-1',
         module: 'src/order/OrderService.ts',
         metric: findMetricByCode('TEST_COVERAGE'),
         threshold: Threshold.of(80),
