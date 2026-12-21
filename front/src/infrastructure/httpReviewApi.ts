@@ -13,13 +13,9 @@ export function createHttpReviewApi(baseUrl: string): ReviewApi {
   const normalizedBaseUrl = baseUrl.replace(/\/+$/, '');
 
   async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
-    const response = await fetch(`${normalizedBaseUrl}${path}`, {
-      ...init,
-      headers: {
-        'Content-Type': 'application/json',
-        ...init?.headers,
-      },
-    });
+    // Le Content-Type n'est utile que si la requête envoie un corps JSON
+    const headers = init?.body === undefined ? init?.headers : { 'Content-Type': 'application/json', ...init.headers };
+    const response = await fetch(`${normalizedBaseUrl}${path}`, { ...init, headers });
 
     if (!response.ok) {
       const message = await extractErrorMessage(response);
@@ -89,6 +85,7 @@ async function extractErrorMessage(response: Response): Promise<string> {
       return body.message;
     }
   } catch {
+    // Le corps de l'erreur n'est pas du JSON : on garde le message générique ci-dessous
   }
   return `Erreur HTTP ${response.status}`;
 }

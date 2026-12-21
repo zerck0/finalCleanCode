@@ -30,10 +30,19 @@ describe('createHttpReviewApi', () => {
     const result = await api.getMetrics();
 
     expect(result).toEqual(metrics);
-    expect(fetchMock).toHaveBeenCalledWith(
-      'http://localhost:8080/metrics',
-      expect.objectContaining({ headers: { 'Content-Type': 'application/json' } }),
-    );
+    expect(fetchMock).toHaveBeenCalledWith('http://localhost:8080/metrics', expect.anything());
+  });
+
+  it("n'envoie le Content-Type JSON que pour les requêtes avec un corps", async () => {
+    fetchMock.mockResolvedValueOnce(jsonResponse([]));
+    fetchMock.mockResolvedValueOnce(jsonResponse({ date: '2026-12-21', cards: [] }));
+
+    const api = createHttpReviewApi('http://localhost:8080');
+    await api.getMetrics();
+    await api.startReviewSession();
+
+    expect(fetchMock.mock.calls[0][1]?.headers).toBeUndefined();
+    expect(fetchMock.mock.calls[1][1]?.headers).toEqual({ 'Content-Type': 'application/json' });
   });
 
   it('appelle GET /cards avec ou sans paramètres tags', async () => {

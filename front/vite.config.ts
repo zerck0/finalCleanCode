@@ -12,7 +12,13 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
       include: ['src/**/*.{ts,tsx}'],
-      exclude: ['src/main.tsx', 'src/setupTests.ts', 'src/vite-env.d.ts'],
+      exclude: [
+        'src/main.tsx',
+        'src/setupTests.ts',
+        'src/vite-env.d.ts',
+        'src/**/*.test.{ts,tsx}',
+        'src/ui/testHelpers.ts',
+      ],
       reporter: ['text', 'html'],
     },
   },
