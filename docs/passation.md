@@ -22,7 +22,8 @@
 | Tom | Back : domaine + cas d'usage (+ repositories en mémoire, horloge) | Fait |
 | Ivan | Back : adaptateur HTTP (routes, JSON du Swagger, données de départ, tests des routes) | Fait |
 | Clara | Front complet (+ tests) | Fait |
-| À répartir | Schéma d'architecture, sections du README, bonus 1, bonus 2 | À faire |
+| Tom | Schéma d'architecture, sections du README | Fait |
+| — | Bonus 1 et 2 | Non réalisés |
 
 Le détail de chaque partie est plus bas, dans « La suite ».
 
