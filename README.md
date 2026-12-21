@@ -34,6 +34,23 @@ Par défaut, le front appelle le back sur `http://localhost:8080`.
 Pour le brancher sur un autre back, créer un fichier `front/.env` à partir de `front/.env.example`
 et modifier `VITE_API_URL`.
 
+## Test end-to-end (bonus 2)
+
+Le scénario « les fiches conformes passent au niveau supérieur » est écrit en Gherkin
+(`e2e/features/fiche-conforme.feature`) et exécuté avec Playwright grâce à `playwright-bdd`.
+Les étapes sont codées dans `e2e/steps/reviewSteps.ts`.
+
+```bash
+# installer les dépendances du back et du front (voir plus haut), puis :
+cd e2e
+npm install
+npx playwright install chromium   # navigateur utilisé par le test (une seule fois)
+npm test                          # démarre le back et le front, puis joue le scénario
+```
+
+Les ports 8080 et 5173 doivent être libres : le test démarre lui-même un back et un front neufs,
+pour partir des données de départ à chaque exécution.
+
 ## Architecture
 
 ![Schémas d'architecture](docs/architecture.png)
@@ -154,4 +171,4 @@ Passer à une vraie base de données ne demande que d'écrire de nouveaux adapta
 ### Ce qui n'est pas implémenté
 
 - L'authentification et les notifications : prévues dans l'architecture uniquement, comme demandé.
-- Les bonus 1 et 2.
+- Le bonus 1.

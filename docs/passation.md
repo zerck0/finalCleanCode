@@ -23,7 +23,8 @@
 | Ivan | Back : adaptateur HTTP (routes, JSON du Swagger, données de départ, tests des routes) | Fait |
 | Clara | Front complet (+ tests) | Fait |
 | Tom | Schéma d'architecture, sections du README | Fait |
-| — | Bonus 1 et 2 | Non réalisés |
+| — | Bonus 1 | Non réalisé |
+| — | Bonus 2 (branche `bonus-2`) | Fait |
 
 Le détail de chaque partie est plus bas, dans « La suite ».
 
