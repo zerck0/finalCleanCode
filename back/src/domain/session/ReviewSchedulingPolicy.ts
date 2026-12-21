@@ -11,9 +11,9 @@ export interface ReviewCalendar {
 
 /**
  * Décide si une fiche doit être proposée à une session.
- * Deux implémentations possibles :
+ * Deux implémentations :
  * - CalendarSchedulingPolicy : version de base du sujet (jours multiples du délai)
- * - une politique basée sur la date de dernière revue (bonus 1)
+ * - LastReviewDateSchedulingPolicy : date de dernière revue + délai du niveau (bonus 1, utilisée dans main.ts)
  */
 export interface ReviewSchedulingPolicy {
   isDue(card: Card, calendar: ReviewCalendar): boolean;
