@@ -10,6 +10,7 @@ interface CardOptions {
   ownerId?: string;
   levelCode?: string;
   tags?: string[];
+  lastReviewDate?: string | null;
 }
 
 /** Fiche de test « complexité cyclomatique ≤ 10 ». */
@@ -22,6 +23,6 @@ export function aComplexityCard(options: CardOptions = {}): Card {
     threshold: Threshold.of(10),
     tags: options.tags ?? [],
     level: Level.fromCode(options.levelCode ?? 'LEVEL_1'),
-    lastReviewDate: null,
+    lastReviewDate: options.lastReviewDate ?? null,
   });
 }

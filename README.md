@@ -113,7 +113,7 @@ Chacun peut donc être remplacé par celui de l'examinateur :
 
 ### Règles métier : nos décisions
 
-- **Planification.** Nous avons implémenté la version de base du sujet : un niveau est revu les jours multiples de son délai, le jour 1 étant celui de la première session de l'utilisateur (`CalendarSchedulingPolicy`).
+- **Planification (bonus 1).** Une fiche est revue quand « date de dernière revue + délai du niveau » est atteinte ; une fiche jamais revue est proposée tout de suite (`LastReviewDateSchedulingPolicy`, branchée dans `main.ts`). La version de base du sujet, où un niveau est revu les jours multiples de son délai, reste disponible (`CalendarSchedulingPolicy`) : passer de l'une à l'autre ne change qu'une ligne de `main.ts`.
 - **Fiches non évaluées.** Une fiche proposée mais non revue est reproposée à la session suivante, quel que soit son niveau.
 - **Mesure égale au seuil.** Elle est conforme.
 - **Arrondi de l'écart.** L'écart est arrondi à 6 décimales. Sans cet arrondi, une erreur de calcul des nombres décimaux pourrait faire passer un écart d'exactement 20 % pour un écart majeur.
@@ -154,4 +154,4 @@ Passer à une vraie base de données ne demande que d'écrire de nouveaux adapta
 ### Ce qui n'est pas implémenté
 
 - L'authentification et les notifications : prévues dans l'architecture uniquement, comme demandé.
-- Les bonus 1 et 2.
+- Le bonus 2.

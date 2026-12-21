@@ -4,7 +4,7 @@ import { ListCards } from './application/usecases/ListCards.js';
 import { ListMetrics } from './application/usecases/ListMetrics.js';
 import { ReviewCard } from './application/usecases/ReviewCard.js';
 import { StartReviewSession } from './application/usecases/StartReviewSession.js';
-import { CalendarSchedulingPolicy } from './domain/session/CalendarSchedulingPolicy.js';
+import { LastReviewDateSchedulingPolicy } from './domain/session/LastReviewDateSchedulingPolicy.js';
 import { SystemClock } from './infrastructure/clock/SystemClock.js';
 import { createApp } from './infrastructure/http/createApp.js';
 import { InMemoryCardRepository } from './infrastructure/persistence/InMemoryCardRepository.js';
@@ -18,7 +18,7 @@ const PORT = 8080;
 const cardRepository = new InMemoryCardRepository(createSeedCards());
 const sessionRepository = new InMemoryReviewSessionRepository();
 const clock = new SystemClock();
-const schedulingPolicy = new CalendarSchedulingPolicy();
+const schedulingPolicy = new LastReviewDateSchedulingPolicy();
 
 const app = createApp({
   listMetrics: new ListMetrics(),
